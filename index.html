@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universe Pricing Cards</title>
+  <meta name="description" content="Interactive pricing cards with monthly/yearly toggle and plan filters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Choose your <span class="grad">Plan</span></h1>
+    <p class="sub">Pick a plan, switch billing any time. Save 20% when you pay yearly.</p>
+
+    <div class="controls">
+      <div class="billing" role="group" aria-label="Billing period">
+        <span class="billing-label is-active" data-for="monthly">Monthly</span>
+        <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Switch to yearly billing"><span class="knob"></span></button>
+        <span class="billing-label" data-for="yearly">Yearly <em class="save">Save 20%</em></span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter plans">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="basic" aria-pressed="false">Basic</button>
+        <button class="filter-btn" data-filter="premium" aria-pressed="false">Premium</button>
+      </div>
+    </div>
+
+    <p class="trust">14-day free trial on every plan. Cancel any time.</p>
+  </header>
+
+  <main>
+    <section class="grid" id="cards" aria-live="polite">
+
+      <article class="card" data-category="basic" data-monthly="9" data-yearly="7">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        </div>
+        <h2>Starter</h2>
+        <p class="desc">For a first portfolio or a small practice site.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">9</span><span class="per">/mo</span></p>
+        <p class="billed">Billed monthly</p>
+        <ul class="features">
+          <li>1 website</li>
+          <li>10 GB SSD storage</li>
+          <li>Free SSL certificate</li>
+          <li>Email support</li>
+        </ul>
+        <button class="btn btn-outline" data-plan="Starter">Choose Starter</button>
+      </article>
+
+      <article class="card" data-category="basic" data-monthly="19" data-yearly="15">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.2A3.6 3.6 0 0117 18H7z"/></svg>
+        </div>
+        <h2>Plus</h2>
+        <p class="desc">For freelancers who run a few client projects.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">19</span><span class="per">/mo</span></p>
+        <p class="billed">Billed monthly</p>
+        <ul class="features">
+          <li>5 websites</li>
+          <li>50 GB SSD storage</li>
+          <li>Free domain for 1 year</li>
+          <li>Daily backups</li>
+        </ul>
+        <button class="btn btn-outline" data-plan="Plus">Choose Plus</button>
+      </article>
+
+      <article class="card popular" data-category="premium" data-monthly="39" data-yearly="31">
+        <span class="badge">Most Popular</span>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        </div>
+        <h2>Pro</h2>
+        <p class="desc">For growing businesses that need speed and control.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">39</span><span class="per">/mo</span></p>
+        <p class="billed">Billed monthly</p>
+        <ul class="features">
+          <li>Unlimited websites</li>
+          <li>200 GB NVMe storage</li>
+          <li>Global CDN included</li>
+          <li>Staging environments</li>
+          <li>Priority chat support</li>
+        </ul>
+        <button class="btn btn-solid" data-plan="Pro">Choose Pro</button>
+      </article>
+
+      <article class="card" data-category="premium" data-monthly="99" data-yearly="79">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg>
+        </div>
+        <h2>Enterprise</h2>
+        <p class="desc">For teams that need dedicated resources and uptime.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">99</span><span class="per">/mo</span></p>
+        <p class="billed">Billed monthly</p>
+        <ul class="features">
+          <li>Dedicated server</li>
+          <li>1 TB NVMe storage</li>
+          <li>99.99% uptime SLA</li>
+          <li>Team access controls</li>
+          <li>24/7 phone support</li>
+        </ul>
+        <button class="btn btn-outline" data-plan="Enterprise">Choose Enterprise</button>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="footer">Built for the Interndom Frontend Internship &middot; Task 2</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
